@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mealcast"
+version = "0.1.0"
+description = "Service-demand forecasting for meal programs and food banks: quantile/asymmetric LightGBM, operating calendars, weather enrichment, rolling-origin backtesting."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Andrew Lin", email = "andrwlinx@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["forecasting", "lightgbm", "time-series", "nonprofit", "food-security"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "lightgbm>=4.0",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+mealcast = "mealcast.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/andrwlinx/mealcast"
+Issues = "https://github.com/andrwlinx/mealcast/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mealcast"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
